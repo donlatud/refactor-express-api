@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { client } from "./utils/db.js";
-import productRoutes from "./routes/productRoutes.js";
+import productRoutes from "./routes/productRoute.js";
 
 const init = async () => {
   await client.connect();

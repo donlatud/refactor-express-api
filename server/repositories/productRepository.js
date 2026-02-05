@@ -14,20 +14,19 @@ export const findById = async (id) => {
   return collection.findOne({ _id });
 };
 
-export const create = async (data) => {
+export const create = async (productData) => {
   const collection = db.collection(collectionName);
-  const payload = { ...data, created_at: new Date() };
-  return collection.insertOne(payload);
+  // repository inserts the given data as-is (service should prepare timestamps)
+  return collection.insertOne(productData);
 };
 
-export const update = async (id, data) => {
+export const update = async (id, productData) => {
   const collection = db.collection(collectionName);
   const _id = new ObjectId(id);
-  const payload = { ...data, modified_at: new Date() };
-  return collection.updateOne({ _id }, { $set: payload });
+  return collection.updateOne({ _id }, { $set: productData });
 };
 
-export const remove = async (id) => {
+export const deleteById = async (id) => {
   const collection = db.collection(collectionName);
   const _id = new ObjectId(id);
   return collection.deleteOne({ _id });
