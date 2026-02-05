@@ -12,6 +12,8 @@ const connectionString = "mongodb://127.0.0.1:27017";
 
 export const client = new MongoClient(connectionString, {
   useUnifiedTopology: true, // เป็นการใช้ Connection management engine ตัวใหม่
+  // fail fast if MongoDB is not reachable (milliseconds)
+  serverSelectionTimeoutMS: 2000,
 });
 
 // กำหนดให้ DB ที่จะใช้งานคือ "practice-mongo"
